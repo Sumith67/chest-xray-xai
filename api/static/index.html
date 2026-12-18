@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable Chest X-Ray Classifier</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --positive: #f43f5e;
+      --positive-bg: rgba(244, 63, 94, 0.14);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .status-pill.ok .status-dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .status-pill.ok { color: var(--text); }
+    .status-pill.err .status-dot { background: var(--positive); }
+
+    .docs-link {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .docs-link:hover {
+      background: var(--panel-2);
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: rgba(30, 41, 59, 0.35);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .dropzone input { display: none; }
+
+    .dropzone-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .dropzone-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .dropzone-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .file-meta {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .file-meta.visible { display: flex; }
+    .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .control-group {
+      margin-top: 16px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .control-label span:last-child {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #082f49;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #283548;
+      border-color: var(--accent);
+    }
+
+    .error-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--positive-bg);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-size: 13px;
+      display: none;
+    }
+
+    .error-box.visible { display: block; }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .viewer-grid { grid-template-columns: 1fr; }
+    }
+
+    .img-box {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-box-header {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    .img-stage {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 8px;
+    }
+
+    .img-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .img-stage img.visible { display: block; }
+
+    .placeholder {
+      color: #475569;
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+      position: absolute;
+    }
+
+    .spinner.visible { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .findings-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .finding-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--positive-bg);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .finding-chip:hover { border-color: var(--positive); transform: translateY(-1px); }
+    .finding-chip.active { outline: 2px solid var(--accent); }
+
+    .no-finding-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--ok-bg);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+    }
+
+    .prob-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 64px 76px;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.35);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    @media (max-width: 640px) {
+      .prob-row { grid-template-columns: 120px 1fr 54px; }
+      .cam-tag { display: none; }
+    }
+
+    .prob-row:hover {
+      background: rgba(30, 41, 59, 0.75);
+      border-color: var(--border);
+    }
+
+    .prob-row.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .prob-label {
+      font-size: 13px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.positive { background: var(--positive); }
+
+    .thresh-mark {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #f8fafc;
+      opacity: 0.75;
+      border-radius: 1px;
+    }
+
+    .prob-val {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cam-tag {
+      font-size: 11px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .prob-row.active .cam-tag {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .legend {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">CX</div>
+        <div>
+          <h1>Explainable Chest X-Ray Classifier</h1>
+          <p>NIH ChestX-ray14 Multi-Label Inference &amp; Grad-CAM</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="statusPill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusText">Connecting to localhost…</span>
+        </div>
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener">Swagger API Docs ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="disclaimer">
+      <strong>Research &amp; Educational Use Only:</strong> This tool is not a medical device and must not be used for clinical diagnosis.
+    </div>
+
+    <div class="grid">
+      <!-- Left: Upload & Settings -->
+      <section class="card">
+        <div class="card-title">1. Upload Chest X-Ray</div>
+
+        <label id="dropzone" class="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/*" />
+          <div class="dropzone-icon">🩻</div>
+          <div class="dropzone-text">Click to choose or drag &amp; drop</div>
+          <div class="dropzone-sub">PNG, JPG, BMP, or TIFF (max 20 MB)</div>
+        </label>
+
+        <div id="fileMeta" class="file-meta">
+          <span id="fileName" class="file-name"></span>
+          <span id="fileSize" style="color: var(--muted); flex-shrink: 0;"></span>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Grad-CAM Opacity (alpha)</span>
+            <span id="alphaVal">0.40</span>
+          </div>
+          <input id="alphaSlider" type="range" min="0.1" max="0.9" step="0.05" value="0.4" />
+        </div>
+
+        <button id="analyzeBtn" class="btn" disabled>Analyze &amp; Generate Grad-CAM</button>
+        <div id="errorBox" class="error-box"></div>
+      </section>
+
+      <!-- Right: Viewer & Predictions -->
+      <div class="right-col">
+        <section class="card">
+          <div class="card-title">
+            <span>2. Visual Explanation (Grad-CAM)</span>
+            <button id="downloadBtn" class="btn btn-secondary" disabled>Download Heatmap PNG</button>
+          </div>
+          <div class="viewer-grid">
+            <div class="img-box">
+              <div class="img-box-header">
+                <span>Original X-Ray</span>
+              </div>
+              <div class="img-stage">
+                <img id="origImg" alt="Original X-Ray preview" />
+                <div id="origPlaceholder" class="placeholder">Upload an X-ray image to preview</div>
+              </div>
+            </div>
+
+            <div class="img-box">
+              <div class="img-box-header">
+                <span id="camLabelHeader">Grad-CAM Overlay</span>
+                <span id="camProbHeader" style="color: var(--accent); font-weight: 600;"></span>
+              </div>
+              <div class="img-stage">
+                <div id="camSpinner" class="spinner"></div>
+                <img id="camImg" alt="Grad-CAM heatmap overlay" />
+                <div id="camPlaceholder" class="placeholder">Run analysis to view Grad-CAM heatmap</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">3. Positive Findings (Above Threshold)</div>
+          <div id="findingsWrap" class="findings-wrap">
+            <span style="color: var(--muted); font-size: 13px;">No analysis run yet.</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>4. All 14 Conditions</span>
+            <span class="legend">Click any row to view its Grad-CAM · white tick = threshold</span>
+          </div>
+          <div id="probList" class="prob-list">
+            <span style="color: var(--muted); font-size: 13px;">Upload an image and click Analyze to see probabilities.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = window.location.origin.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+
+    const state = {
+      file: null,
+      origUrl: null,
+      thresholds: {},
+      probabilities: {},
+      positiveSet: new Set(),
+      activeLabel: null,
+      camUrl: null,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    async function checkServer() {
+      const pill = el("statusPill");
+      const text = el("statusText");
+      try {
+        const health = await fetch(`${API_BASE}/health`).then((r) => r.json());
+        if (!health.model_loaded) {
+          pill.className = "status-pill err";
+          text.textContent = `Model not loaded`;
+          return;
+        }
+        const info = await fetch(`${API_BASE}/model`).then((r) => r.json());
+        state.thresholds = info.thresholds || {};
+        pill.className = "status-pill ok";
+        text.textContent = `Connected · ${info.arch} · ${info.device}`;
+      } catch (err) {
+        pill.className = "status-pill err";
+        text.textContent = "Cannot reach localhost API";
+      }
+    }
+
+    function showError(msg) {
+      const box = el("errorBox");
+      if (!msg) {
+        box.textContent = "";
+        box.classList.remove("visible");
+      } else {
+        box.textContent = msg;
+        box.classList.add("visible");
+      }
+    }
+
+    function setFile(file) {
+      if (!file) return;
+      showError("");
+      state.file = file;
+      if (state.origUrl) URL.revokeObjectURL(state.origUrl);
+      state.origUrl = URL.createObjectURL(file);
+
+      el("fileName").textContent = file.name;
+      el("fileSize").textContent = `${(file.size / 1024).toFixed(1)} KB`;
+      el("fileMeta").classList.add("visible");
+
+      const origImg = el("origImg");
+      origImg.src = state.origUrl;
+      origImg.classList.add("visible");
+      el("origPlaceholder").style.display = "none";
+
+      el("analyzeBtn").disabled = false;
+    }
+
+    async function fetchHeatmap(label) {
+      if (!state.file || !label) return;
+      state.activeLabel = label;
+      highlightActiveRows();
+
+      const alpha = el("alphaSlider").value;
+      const spinner = el("camSpinner");
+      const camImg = el("camImg");
+      spinner.classList.add("visible");
+      el("camPlaceholder").style.display = "none";
+
+      try {
+        const fd = new FormData();
+        fd.append("file", state.file);
+        const url = `${API_BASE}/explain/image?label=${encodeURIComponent(label)}&alpha=${encodeURIComponent(alpha)}`;
+        const resp = await fetch(url, { method: "POST", body: fd });
+        if (!resp.ok) {
+          const detail = await resp.text();
+          throw new Error(detail || `HTTP ${resp.status}`);
+        }
+        const blob = await resp.blob();
+        if (state.camUrl) URL.revokeObjectURL(state.camUrl);
+        state.camUrl = URL.createObjectURL(blob);
+
+        camImg.src = state.camUrl;
+        camImg.classList.add("visible");
+        el("camLabelHeader").textContent = `Grad-CAM: ${label.replaceAll("_", " ")}`;
+        const p = resp.headers.get("x-probability");
+        el("camProbHeader").textContent = p ? `${(parseFloat(p) * 100).toFixed(1)}%` : "";
+        el("downloadBtn").disabled = false;
+      } catch (err) {
+        showError(`Grad-CAM error: ${err.message}`);
+      } finally {
+        spinner.classList.remove("visible");
+      }
+    }
+
+    function highlightActiveRows() {
+      document.querySelectorAll(".prob-row, .finding-chip").forEach((node) => {
+        node.classList.toggle("active", node.dataset.label === state.activeLabel);
+      });
+    }
+
+    function renderResults(data) {
+      state.probabilities = data.probabilities || {};
+      const findings = data.positive_findings || [];
+      state.positiveSet = new Set(findings.map((f) => f.label));
+
+      // Findings chips
+      const fw = el("findingsWrap");
+      fw.innerHTML = "";
+      if (findings.length === 0) {
+        const chip = document.createElement("span");
+        chip.className = "no-finding-chip";
+        chip.textContent = "No Positive Findings above threshold";
+        fw.appendChild(chip);
+      } else {
+        findings.forEach((f) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "finding-chip";
+          chip.dataset.label = f.label;
+          chip.innerHTML = `<span>${f.label.replaceAll("_", " ")}</span><strong>${(f.probability * 100).toFixed(1)}%</strong>`;
+          chip.addEventListener("click", () => fetchHeatmap(f.label));
+          fw.appendChild(chip);
+        });
+      }
+
+      // All 14 conditions sorted by probability
+      const entries = Object.entries(state.probabilities).sort((a, b) => b[1] - a[1]);
+      const list = el("probList");
+      list.innerHTML = "";
+      entries.forEach(([label, prob]) => {
+        const thresh = state.thresholds[label];
+        const isPos = state.positiveSet.has(label);
+
+        const row = document.createElement("div");
+        row.className = "prob-row";
+        row.dataset.label = label;
+        row.innerHTML = `
+          <div class="prob-label" title="${label}">${label.replaceAll("_", " ")}</div>
+          <div class="bar-track">
+            <div class="bar-fill ${isPos ? "positive" : ""}" style="width: ${(prob * 100).toFixed(1)}%"></div>
+            ${typeof thresh === "number" ? `<div class="thresh-mark" style="left: ${(thresh * 100).toFixed(1)}%" title="Threshold: ${(thresh * 100).toFixed(1)}%"></div>` : ""}
+          </div>
+          <div class="prob-val">${(prob * 100).toFixed(1)}%</div>
+          <div class="cam-tag">View CAM</div>
+        `;
+        row.addEventListener("click", () => fetchHeatmap(label));
+        list.appendChild(row);
+      });
+
+      // Automatically show Grad-CAM for the top predicted class
+      if (entries.length > 0) {
+        fetchHeatmap(entries[0][0]);
+      }
+    }
+
+    async function analyze() {
+      if (!state.file) return;
+      showError("");
+      const btn = el("analyzeBtn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing…";
+
+      try {
+        const fd = new FormData();
+        fd.append("file", state.file);
+        const resp = await fetch(`${API_BASE}/predict`, { method: "POST", body: fd });
+        if (!resp.ok) {
+          let detail = `HTTP ${resp.status}`;
+          try {
+            const j = await resp.json();
+            if (j.detail) detail = j.detail;
+          } catch {}
+          throw new Error(detail);
+        }
+        const data = await resp.json();
+        renderResults(data);
+      } catch (err) {
+        showError(`Prediction failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze & Generate Grad-CAM";
+      }
+    }
+
+    // Event listeners
+    const dropzone = el("dropzone");
+    const fileInput = el("fileInput");
+
+    fileInput.addEventListener("change", (e) => setFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+    });
+
+    el("alphaSlider").addEventListener("input", (e) => {
+      el("alphaVal").textContent = parseFloat(e.target.value).toFixed(2);
+    });
+    el("alphaSlider").addEventListener("change", () => {
+      if (state.activeLabel && state.file) fetchHeatmap(state.activeLabel);
+    });
+
+    el("analyzeBtn").addEventListener("click", analyze);
+
+    el("downloadBtn").addEventListener("click", () => {
+      if (!state.camUrl || !state.activeLabel) return;
+      const a = document.createElement("a");
+      a.href = state.camUrl;
+      a.download = `gradcam_${state.activeLabel}.png`;
+      a.click();
+    });
+
+    checkServer();
+  </script>
+</body>
+</html>

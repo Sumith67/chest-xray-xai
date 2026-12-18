@@ -1,0 +1,107 @@
+{
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "patient_overlap_verified": true,
+  "train_val_overlap": 0,
+  "train_test_overlap": 0,
+  "val_test_overlap": 0,
+  "splits": {
+    "train": {
+      "images": 3367,
+      "image_pct": 67.35,
+      "patients": 1052,
+      "patient_pct": 78.8,
+      "no_finding_images": 1905
+    },
+    "val": {
+      "images": 816,
+      "image_pct": 16.32,
+      "patients": 138,
+      "patient_pct": 10.34,
+      "no_finding_images": 408
+    },
+    "test": {
+      "images": 816,
+      "image_pct": 16.32,
+      "patients": 145,
+      "patient_pct": 10.86,
+      "no_finding_images": 441
+    }
+  },
+  "per_class_positive_counts": {
+    "Atelectasis": {
+      "train": 306,
+      "val": 78,
+      "test": 76
+    },
+    "Cardiomegaly": {
+      "train": 131,
+      "val": 33,
+      "test": 32
+    },
+    "Effusion": {
+      "train": 323,
+      "val": 83,
+      "test": 81
+    },
+    "Infiltration": {
+      "train": 541,
+      "val": 144,
+      "test": 145
+    },
+    "Mass": {
+      "train": 108,
+      "val": 28,
+      "test": 25
+    },
+    "Nodule": {
+      "train": 143,
+      "val": 37,
+      "test": 34
+    },
+    "Pneumonia": {
+      "train": 42,
+      "val": 12,
+      "test": 11
+    },
+    "Pneumothorax": {
+      "train": 127,
+      "val": 42,
+      "test": 30
+    },
+    "Consolidation": {
+      "train": 138,
+      "val": 35,
+      "test": 32
+    },
+    "Edema": {
+      "train": 56,
+      "val": 20,
+      "test": 14
+    },
+    "Emphysema": {
+      "train": 83,
+      "val": 22,
+      "test": 20
+    },
+    "Fibrosis": {
+      "train": 116,
+      "val": 29,
+      "test": 27
+    },
+    "Pleural_Thickening": {
+      "train": 109,
+      "val": 30,
+      "test": 26
+    },
+    "Hernia": {
+      "train": 16,
+      "val": 7,
+      "test": 4
+    }
+  }
+}

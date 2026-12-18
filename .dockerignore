@@ -1,0 +1,13 @@
+data/
+outputs/
+artifacts/
+.git
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+notebooks/
+*.npz
+*.tar.gz

@@ -1,0 +1,13 @@
+{
+  "config_path": "configs/config.yaml",
+  "device": "cpu",
+  "default_threshold": 0.5,
+  "threshold_metric": "f1",
+  "val_samples": 816,
+  "test_samples": 816,
+  "models_evaluated": [
+    "custom_cnn",
+    "resnet50",
+    "densenet121"
+  ]
+}

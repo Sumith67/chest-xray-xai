@@ -1,0 +1,17 @@
+{
+  "arch": "resnet50",
+  "num_parameters": 23536718,
+  "device": "cpu",
+  "epochs_completed": 5,
+  "best_epoch": 3,
+  "best_val_loss": 0.93849,
+  "best_val_macro_auc": 0.66865,
+  "training_duration_seconds": 3123.96,
+  "checkpoint_path": "artifacts/checkpoints/resnet50/best.pt",
+  "finetune_config": {
+    "pretrained": true,
+    "warmup_epochs": 2,
+    "backbone_lr": 0.0001,
+    "head_lr": 0.001
+  }
+}

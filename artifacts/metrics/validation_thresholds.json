@@ -1,0 +1,50 @@
+{
+  "custom_cnn": {
+    "Atelectasis": 0.6309,
+    "Cardiomegaly": 0.6692,
+    "Effusion": 0.4103,
+    "Infiltration": 0.4825,
+    "Mass": 0.5087,
+    "Nodule": 0.5795,
+    "Pneumonia": 0.2808,
+    "Pneumothorax": 0.4162,
+    "Consolidation": 0.6662,
+    "Edema": 0.5473,
+    "Emphysema": 0.4474,
+    "Fibrosis": 0.5213,
+    "Pleural_Thickening": 0.4606,
+    "Hernia": 0.1139
+  },
+  "resnet50": {
+    "Atelectasis": 0.6335,
+    "Cardiomegaly": 0.4104,
+    "Effusion": 0.6351,
+    "Infiltration": 0.5304,
+    "Mass": 0.4861,
+    "Nodule": 0.6952,
+    "Pneumonia": 0.0501,
+    "Pneumothorax": 0.3795,
+    "Consolidation": 0.5971,
+    "Edema": 0.4627,
+    "Emphysema": 0.2633,
+    "Fibrosis": 0.5505,
+    "Pleural_Thickening": 0.2805,
+    "Hernia": 0.1704
+  },
+  "densenet121": {
+    "Atelectasis": 0.7526,
+    "Cardiomegaly": 0.7402,
+    "Effusion": 0.8555,
+    "Infiltration": 0.5091,
+    "Mass": 0.4878,
+    "Nodule": 0.7058,
+    "Pneumonia": 0.1784,
+    "Pneumothorax": 0.5947,
+    "Consolidation": 0.7344,
+    "Edema": 0.5293,
+    "Emphysema": 0.7566,
+    "Fibrosis": 0.5009,
+    "Pleural_Thickening": 0.7807,
+    "Hernia": 0.05
+  }
+}

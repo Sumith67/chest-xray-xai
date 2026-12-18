@@ -1,0 +1,72 @@
+# Central Configuration — Explainable Chest X-Ray Classification (NIH ChestX-ray14)
+
+project:
+  name: "Explainable Chest X-Ray Classification"
+  seed: 42
+  device: "auto"  # auto -> mps -> cuda -> cpu
+
+dataset:
+  name: "NIH ChestX-ray14 (images_001 local subset)"
+  raw_dir: "data/raw"
+  metadata_csv: "data/raw/Data_Entry_2017_v2020.csv"
+  processed_dir: "data/processed"
+  filtered_metadata_csv: "data/processed/filtered_metadata.csv"
+  validation_report_json: "data/processed/dataset_validation.json"
+  splits_dir: "data/splits"
+  use_official_test_split: false
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  image_size: 224
+  clahe: true
+  horizontal_flip: false  # disabled by default to preserve anatomical laterality (e.g. heart position)
+
+training:
+  batch_size: 32
+  num_workers: 0  # safe default on Windows; increase on Linux/macOS
+  optimizer: "adamw"
+  weight_decay: 1.0e-4
+  scheduler: "reduce_on_plateau"
+  scheduler_factor: 0.5
+  scheduler_patience: 1
+  early_stopping_patience: 3
+  class_weight_cap: 15.0
+  mixed_precision: false  # enabled automatically only when CUDA is available
+  models:
+    custom_cnn:
+      pretrained: false
+      dropout: 0.3
+      epochs: 6
+      warmup_epochs: 0
+      lr: 1.0e-3
+      head_lr: 1.0e-3
+    resnet50:
+      pretrained: true
+      dropout: 0.2
+      epochs: 5
+      warmup_epochs: 2
+      lr: 1.0e-4
+      head_lr: 1.0e-3
+    densenet121:
+      pretrained: true
+      dropout: 0.2
+      epochs: 5
+      warmup_epochs: 2
+      lr: 1.0e-4
+      head_lr: 1.0e-3
+
+evaluation:
+  default_threshold: 0.5
+  threshold_metric: "f1"  # optimized on validation split only
+  artifacts_dir: "artifacts"
+  checkpoints_dir: "artifacts/checkpoints"
+  plots_dir: "artifacts/plots"
+  metrics_dir: "artifacts/metrics"
+  gradcam_dir: "artifacts/gradcam"
+  api_examples_dir: "artifacts/api_examples"
+
+api:
+  default_model: "resnet50"
+  checkpoint_path: "artifacts/checkpoints/resnet50/best.pt"
+  max_upload_mb: 20

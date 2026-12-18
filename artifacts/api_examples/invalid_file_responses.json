@@ -1,0 +1,10 @@
+{
+  "invalid_mime_status": 415,
+  "invalid_mime_body": {
+    "detail": "Unsupported content type 'text/plain'"
+  },
+  "corrupt_png_status": 422,
+  "corrupt_png_body": {
+    "detail": "Unable to decode image bytes; file may be corrupted or unsupported."
+  }
+}

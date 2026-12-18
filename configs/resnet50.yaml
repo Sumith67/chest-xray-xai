@@ -1,0 +1,15 @@
+arch: resnet50
+pretrained: true
+image_size: 224
+batch_size: 32
+epochs: 15
+lr: 1.0e-4
+head_lr_mult: 10.0
+freeze_epochs: 1
+dropout: 0.2
+loss: weighted_bce
+threshold_method: f1
+early_stopping_patience: 4
+splits_dir: data/splits
+image_root: data/raw
+output_dir: outputs

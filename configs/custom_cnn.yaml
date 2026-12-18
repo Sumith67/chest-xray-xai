@@ -1,0 +1,15 @@
+arch: custom_cnn
+pretrained: false
+image_size: 224
+batch_size: 64
+epochs: 25
+lr: 1.0e-3
+freeze_epochs: 0
+dropout: 0.3
+weight_decay: 1.0e-4
+loss: weighted_bce
+threshold_method: f1
+early_stopping_patience: 5
+splits_dir: data/splits
+image_root: data/raw
+output_dir: outputs

@@ -1,0 +1,19 @@
+{
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "error": null
+  },
+  "model_info_arch": "resnet50",
+  "predict_image": "00000045_000.png",
+  "predict_positive_labels": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Emphysema",
+    "Pleural_Thickening",
+    "Pneumonia"
+  ],
+  "explain_label": "Cardiomegaly",
+  "explain_prob": 0.6061,
+  "invalid_checks": "passed (415 & 422)"
+}

@@ -1,0 +1,15 @@
+disease,train_positive,train_negative,train_prevalence_pct,val_positive,test_positive,raw_pos_weight,capped_pos_weight
+Atelectasis,306,3061,9.088,78,76,10.0033,10.0033
+Cardiomegaly,131,3236,3.891,33,32,24.7023,15.0
+Effusion,323,3044,9.593,83,81,9.4241,9.4241
+Infiltration,541,2826,16.068,144,145,5.2237,5.2237
+Mass,108,3259,3.208,28,25,30.1759,15.0
+Nodule,143,3224,4.247,37,34,22.5455,15.0
+Pneumonia,42,3325,1.247,12,11,79.1667,15.0
+Pneumothorax,127,3240,3.772,42,30,25.5118,15.0
+Consolidation,138,3229,4.099,35,32,23.3986,15.0
+Edema,56,3311,1.663,20,14,59.125,15.0
+Emphysema,83,3284,2.465,22,20,39.5663,15.0
+Fibrosis,116,3251,3.445,29,27,28.0259,15.0
+Pleural_Thickening,109,3258,3.237,30,26,29.8899,15.0
+Hernia,16,3351,0.475,7,4,209.4375,15.0

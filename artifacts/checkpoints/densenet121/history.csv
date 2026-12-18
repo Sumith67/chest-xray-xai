@@ -1,0 +1,6 @@
+epoch,stage,train_loss,val_loss,val_macro_auc,backbone_lr,head_lr,epoch_seconds
+1,warmup_frozen,0.93094,0.97673,0.60399,0.0001,0.001,177.98
+2,warmup_frozen,0.87868,0.96586,0.62637,0.0001,0.001,179.58
+3,finetune_full,0.79937,0.95541,0.71145,0.0001,0.001,433.96
+4,finetune_full,0.71342,0.91056,0.72676,0.0001,0.001,418.55
+5,finetune_full,0.61851,0.93892,0.73084,0.0001,0.001,413.54

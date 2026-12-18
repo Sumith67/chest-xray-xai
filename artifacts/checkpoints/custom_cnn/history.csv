@@ -1,0 +1,7 @@
+epoch,stage,train_loss,val_loss,val_macro_auc,backbone_lr,head_lr,epoch_seconds
+1,finetune_full,0.90913,1.0037,0.62529,0.001,0.001,87.16
+2,finetune_full,0.87203,0.98492,0.65526,0.001,0.001,88.08
+3,finetune_full,0.86529,0.93757,0.65478,0.001,0.001,88.64
+4,finetune_full,0.84975,0.9302,0.66067,0.001,0.001,88.65
+5,finetune_full,0.83476,0.99237,0.65917,0.001,0.001,89.94
+6,finetune_full,0.81513,0.94936,0.66792,0.0005,0.0005,142.8

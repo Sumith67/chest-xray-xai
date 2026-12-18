@@ -1,0 +1,17 @@
+{
+  "arch": "densenet121",
+  "num_parameters": 6968206,
+  "device": "cpu",
+  "epochs_completed": 5,
+  "best_epoch": 4,
+  "best_val_loss": 0.91056,
+  "best_val_macro_auc": 0.72676,
+  "training_duration_seconds": 1624.26,
+  "checkpoint_path": "artifacts/checkpoints/densenet121/best.pt",
+  "finetune_config": {
+    "pretrained": true,
+    "warmup_epochs": 2,
+    "backbone_lr": 0.0001,
+    "head_lr": 0.001
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    image: cxr-xai-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/artifacts/checkpoints/resnet50/best.pt
+      DEVICE: cpu
+      MAX_UPLOAD_MB: "20"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    restart: unless-stopped

@@ -1,0 +1,4 @@
+model,parameters_m,best_epoch,best_val_loss,val_macro_roc_auc,train_seconds,macro_roc_auc,macro_pr_auc,macro_precision_tuned,macro_recall_tuned,macro_sensitivity_tuned,macro_specificity_tuned,macro_f1_tuned,macro_f1_default_0.5,macro_sensitivity_default_0.5,macro_specificity_default_0.5
+densenet121,6.97,4,0.9106,0.7268,1624.3,0.7124,0.136,0.1356,0.2803,0.2803,0.8882,0.166,0.1675,0.4158,0.8283
+custom_cnn,2.35,4,0.9302,0.6607,585.8,0.6733,0.0919,0.0794,0.2787,0.2787,0.8363,0.1108,0.1146,0.3463,0.8088
+resnet50,23.54,3,0.9385,0.6686,3124.0,0.6378,0.0945,0.0812,0.3557,0.3557,0.7721,0.1195,0.1035,0.3051,0.8137

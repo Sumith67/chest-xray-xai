@@ -1,0 +1,44 @@
+[
+  {
+    "image": "00000211_007.png",
+    "patient_id": 211,
+    "ground_truth_labels": "Cardiomegaly|Edema",
+    "explained_disease": "Cardiomegaly",
+    "predicted_probability": 0.6331,
+    "substitution_note": null,
+    "files": {
+      "original": "artifacts/gradcam/00000211_007_Cardiomegaly_original.png",
+      "heatmap": "artifacts/gradcam/00000211_007_Cardiomegaly_heatmap.png",
+      "overlay": "artifacts/gradcam/00000211_007_Cardiomegaly_overlay.png",
+      "panel": "artifacts/gradcam/00000211_007_Cardiomegaly_panel.png"
+    }
+  },
+  {
+    "image": "00000181_003.png",
+    "patient_id": 181,
+    "ground_truth_labels": "Effusion",
+    "explained_disease": "Effusion",
+    "predicted_probability": 0.8621,
+    "substitution_note": null,
+    "files": {
+      "original": "artifacts/gradcam/00000181_003_Effusion_original.png",
+      "heatmap": "artifacts/gradcam/00000181_003_Effusion_heatmap.png",
+      "overlay": "artifacts/gradcam/00000181_003_Effusion_overlay.png",
+      "panel": "artifacts/gradcam/00000181_003_Effusion_panel.png"
+    }
+  },
+  {
+    "image": "00000720_002.png",
+    "patient_id": 720,
+    "ground_truth_labels": "Atelectasis|Effusion",
+    "explained_disease": "Atelectasis",
+    "predicted_probability": 0.8055,
+    "substitution_note": null,
+    "files": {
+      "original": "artifacts/gradcam/00000720_002_Atelectasis_original.png",
+      "heatmap": "artifacts/gradcam/00000720_002_Atelectasis_heatmap.png",
+      "overlay": "artifacts/gradcam/00000720_002_Atelectasis_overlay.png",
+      "panel": "artifacts/gradcam/00000720_002_Atelectasis_panel.png"
+    }
+  }
+]
